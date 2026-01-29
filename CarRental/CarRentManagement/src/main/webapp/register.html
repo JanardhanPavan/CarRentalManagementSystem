@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Registration - Car Service Portal</title>
+  <style>
+    /* Reset & global styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating glowing lights background */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 140, 0, 0.4), transparent 70%);
+      border-radius: 50%;
+      animation: floatLights 12s linear infinite;
+    }
+
+    body::after {
+      background: radial-gradient(circle, rgba(255, 0, 128, 0.4), transparent 70%);
+      width: 250px;
+      height: 250px;
+      animation-duration: 18s;
+    }
+
+    @keyframes floatLights {
+      0% {
+        top: 10%;
+        left: 15%;
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        top: 70%;
+        left: 60%;
+        transform: scale(1.3);
+        opacity: 0.5;
+      }
+      100% {
+        top: 10%;
+        left: 15%;
+        transform: scale(1);
+        opacity: 0.8;
+      }
+    }
+
+    /* Container Styling */
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      max-width: 95%;
+      animation: fadeIn 1.2s ease-in-out;
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Heading */
+    .container h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #ff8c00, #ff0080);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    /* Form Group */
+    .form-group {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #ffda79;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 10px #ffda79;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-register {
+      background: linear-gradient(135deg, #ff8c00, #ff0080);
+      color: #fff;
+      border: none;
+      margin-right: 10px;
+      box-shadow: 0 4px 15px rgba(255, 140, 0, 0.5);
+    }
+
+    .btn-register:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 0, 128, 0.7);
+    }
+
+    .btn-book {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffda79;
+      border: 1px solid #ffda79;
+    }
+
+    .btn-book:hover {
+      background: #ffda79;
+      color: #2a2a2a;
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #ff8c00, 0 0 10px #ff0080;
+      }
+      to {
+        text-shadow: 0 0 20px #ff8c00, 0 0 30px #ff0080;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .container {
+        padding: 25px;
+        width: 90%;
+      }
+
+      .container h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🚗 Car Registration</h1>
+    <form action="register.java" method="post">
+      <div class="form-group">
+        <label for="carid">Car ID</label>
+        <input type="text" id="carid" name="carid" placeholder="Enter Car ID" required>
+      </div>
+
+      <div class="form-group">
+        <label for="carname">Car Name</label>
+        <input type="text" id="carname" name="carname" placeholder="Enter Car Name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="carmodel">Car Model</label>
+        <input type="text" id="carmodel" name="carmodel" placeholder="Enter Car Model" required>
+      </div>
+
+      <div class="form-group">
+        <label for="carnumber">Car Number</label>
+        <input type="text" id="carnumber" name="carnumber" placeholder="Enter Car Number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="ownername">Car Owner Name</label>
+        <input type="text" id="ownername" name="ownername" placeholder="Enter Owner Name" required>
+      </div>
+
+      <div class="form-group" style="text-align:center;">
+        <button type="submit" class="btn btn-register" >Register Car 🚗</button>
+        <a href="index.html" class="btn btn-book">Back</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
